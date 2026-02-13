@@ -1,0 +1,50 @@
+2026-02-13 16:54:35,014 | INFO | trading_bot | Placing MARKET order: BTCUSDT BUY 0.01
+2026-02-13 16:54:35,274 | ERROR | root | Unhandled exception occurred
+Traceback (most recent call last):
+  File "C:\Users\vikra\Trading-bot\bot\client.py", line 21, in place_order
+    return self.client.futures_create_order(**kwargs)
+  File "C:\Users\vikra\AppData\Local\Programs\Python\Python310\lib\site-packages\binance\client.py", line 6504, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+  File "C:\Users\vikra\AppData\Local\Programs\Python\Python310\lib\site-packages\binance\client.py", line 383, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+  File "C:\Users\vikra\AppData\Local\Programs\Python\Python310\lib\site-packages\binance\client.py", line 359, in _request
+    return self._handle_response(self.response)
+  File "C:\Users\vikra\AppData\Local\Programs\Python\Python310\lib\site-packages\binance\client.py", line 368, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-2014): API-key format invalid.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\vikra\Trading-bot\cli.py", line 48, in main
+    response = place_market_order(
+  File "C:\Users\vikra\Trading-bot\bot\orders.py", line 9, in place_market_order
+    response = client.place_order(
+  File "C:\Users\vikra\Trading-bot\bot\client.py", line 23, in place_order
+    raise Exception(f"Binance API Error: {e.message}")
+Exception: Binance API Error: API-key format invalid.
+2026-02-13 17:38:03,228 | INFO | trading_bot | Placing MARKET order: BTCUSDT BUY 0.01
+2026-02-13 17:38:03,743 | ERROR | root | Unhandled exception occurred
+Traceback (most recent call last):
+  File "C:\Users\vikra\Trading-bot\bot\client.py", line 21, in place_order
+    return self.client.futures_create_order(**kwargs)
+  File "C:\Users\vikra\AppData\Local\Programs\Python\Python310\lib\site-packages\binance\client.py", line 6504, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+  File "C:\Users\vikra\AppData\Local\Programs\Python\Python310\lib\site-packages\binance\client.py", line 383, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+  File "C:\Users\vikra\AppData\Local\Programs\Python\Python310\lib\site-packages\binance\client.py", line 359, in _request
+    return self._handle_response(self.response)
+  File "C:\Users\vikra\AppData\Local\Programs\Python\Python310\lib\site-packages\binance\client.py", line 368, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-2015): Invalid API-key, IP, or permissions for action
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\vikra\Trading-bot\cli.py", line 48, in main
+    response = place_market_order(
+  File "C:\Users\vikra\Trading-bot\bot\orders.py", line 9, in place_market_order
+    response = client.place_order(
+  File "C:\Users\vikra\Trading-bot\bot\client.py", line 23, in place_order
+    raise Exception(f"Binance API Error: {e.message}")
+Exception: Binance API Error: Invalid API-key, IP, or permissions for action
